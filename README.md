@@ -2,7 +2,7 @@
 Warehouse Analytics Project using SQL and Power BI
 # Warehouse Operations, Inventory & Fulfillment Analytics - synthetic dataset
 
-100% fictional. The process mirrors a wholesale warehouse (receiving, Freigabe, putaway, inventory with MHD/FEFO,
+100% fictional. The process mirrors a wholesale warehouse (receiving, Release, putaway, inventory with MHD/FEFO,
 replenishment, picking, loading, delivery), but no real company, customer, product or employee data is used.
 
 ## How to use
@@ -21,7 +21,7 @@ Stock really moves, so patterns have causes you can find with SQL:
 - Replenishment tasks (B/C to A) are created in advance for the next shift and also after a shelf-empty event.
 - Replenishment and putaway share one small goods-movement team, so queues form.
 - Inbound trucks are planned from the average of the last 14 days of consumption, with minimum order quantities.
-- A late or missed Freigabe delays when received goods become available, which delays putaway.
+- A late or missed "Release" delays when received goods become available, which delays putaway.
 - `date_id` on picking rows is the shift (business) date; timestamps are real. A night shift starts at 22:00.
 
 ## Tables (rows in the shipped data)
@@ -74,7 +74,7 @@ the team. Consequences:
 
 - **Peak overload:** December, the Easter run-up and summer show lower picking availability, more shelf-empty events and many more late deliveries.
 - **Shelf-empty concentration:** a small share of fast-moving products on small pick faces causes most short picks.
-- **Freigabe delay:** about 4-7% of trucks have a late Freigabe (higher Tuesday to Thursday), about 1% only the next shift; putaway and stock availability follow.
+- **Freigabe delay:** about 4-7% of trucks have a late Release (higher Tuesday to Thursday), about 1% only the next shift; putaway and stock availability follow.
 - **Replenishment queues:** replenishment waiting time depends on the hour, the shift and how many goods-movement staff are on duty.
 - **MHD risk:** slow-moving products and minimum order quantities create stock that expires; fresh categories carry most write-offs.
 - **FEFO leaks:** about 1% of picks take a later MHD lot (`fefo_followed_flag = 0`).
@@ -88,4 +88,4 @@ the team. Consequences:
 - `delivery_status` is one value: Failed beats Late, Late beats Partial, Partial beats Delivered. Use timestamps and `fact_delivery_line` for exact analysis.
 - Unstarted picking jobs at the end of a shift move to the next shift. Some deliveries are therefore late.
 - No prices or costs: risk and volume are measured in units.
-- Seasonality uses synthetic assumptions (Christmas, Easter, summer, event period), not real measurements.
+- Seasonality uses synthetic assumptions (Christmas, Easter, summer, event period).
