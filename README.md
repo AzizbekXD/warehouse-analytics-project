@@ -2,7 +2,7 @@
 Warehouse Analytics Project using SQL and Power BI
 # Warehouse Operations, Inventory & Fulfillment Analytics - synthetic dataset
 
-100% fictional. The process mirrors a wholesale warehouse (receiving, Release, putaway, inventory with MHD/FEFO,
+The process mirrors a wholesale warehouse (receiving, Release, putaway, inventory with MHD/FEFO,
 replenishment, picking, loading, delivery), but no real company, customer, product or employee data is used.
 
 ## How to use
