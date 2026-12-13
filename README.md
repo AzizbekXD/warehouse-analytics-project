@@ -36,7 +36,7 @@ Stock really moves, so patterns have causes you can find with SQL:
 | dim_employee | 40 | fictional employee |
 | dim_customer | 450 | fictional customer |
 | dim_driver, dim_route, dim_source_warehouse | 10, 8, 2 | |
-| inbound_delivery | 1,058 | truck arrival (Freigabe and availability times) |
+| inbound_delivery | 1,058 | truck arrival (Release and availability times) |
 | fact_receiving | 46,449 | product line on an inbound delivery |
 | fact_putaway | 50,386 | putaway task |
 | fact_inventory_snapshot | 676,845 | product + batch + location + day |
@@ -44,7 +44,7 @@ Stock really moves, so patterns have causes you can find with SQL:
 | fact_write_off | 2,493 | expired, damaged or wrong-MHD units |
 | orders | 43,958 | customer order |
 | fact_order_line | 751,132 | product on an order (demand) |
-| picking_job | 52,940 | picking job (Reservierung): one trolley, one picker |
+| picking_job | 52,940 | picking job (reservation): one trolley, one picker |
 | fact_picking | 771,525 | picking position |
 | fact_delivery | 44,422 | delivery of an order |
 | fact_delivery_line | 751,132 | order line within a delivery |
